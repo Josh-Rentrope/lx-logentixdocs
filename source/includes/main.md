@@ -1,79 +1,61 @@
 # Introduction
 
-Welcome to the Kittn API! You can use our API to access Kittn API endpoints, which can get information on various cats, kittens, and breeds in our database.
+Welcome to the Logentix API! You can use our API to access Logentix API endpoints, which can get information on various vehicles, routes, and tasks from the database.
 
-We have language bindings in Shell, Ruby, and Python! You can view code examples in the dark area to the right, and you can switch the programming language of the examples with the tabs in the top right.
-
-This example API documentation page was created with [Slate](https://github.com/tripit/slate). Feel free to edit it and use it as a base for your own API's documentation.
+We have language bindings in Shell, Javascript, and Python. You can view code logentixs in the dark area to the right, and you can switch the programming language of the logentixs with the tabs in the top right.
 
 # Authentication
 
 > To authorize, use this code:
 
-```ruby
-require 'kittn'
 
-api = Kittn::APIClient.authorize!('meowmeowmeow')
-```
 
 ```python
-import kittn
+import Logentix
 
-api = kittn.authorize('meowmeowmeow')
+api = Logentix.authorize('YOUR_TOKEN')
 ```
 
 ```bash
 # With shell, you can just pass the correct header with each request
 curl "api_endpoint_here"
-  -H "Authorization: meowmeowmeow"
+  -H "Authorization: Token YOUR_TOKEN"
 ```
 
-```javascript
-const kittn = require('kittn');
+> Make sure to replace `YOUR_TOKEN` with your API key.
 
-let api = kittn.authorize('meowmeowmeow');
-```
+Logentix uses API keys to allow access to the API.
 
-> Make sure to replace `meowmeowmeow` with your API key.
+Logentix expects for the API key to be included in all API requests to the server in a header that looks like the following:
 
-Kittn uses API keys to allow access to the API. You can register a new Kittn API key at our [developer portal](http://example.com/developers).
-
-Kittn expects for the API key to be included in all API requests to the server in a header that looks like the following:
-
-`Authorization: meowmeowmeow`
+`Authorization: YOUR_TOKEN`
 
 <aside class="notice">
-You must replace <code>meowmeowmeow</code> with your personal API key.
+You must replace <code>YOUR_TOKEN</code> with your personal API key.
 </aside>
 
-# Kittens
+# Vehicles
 
-## Get All Kittens
+## Get All Vehicles
 
-```ruby
-require 'kittn'
-
-api = Kittn::APIClient.authorize!('meowmeowmeow')
-api.kittens.get
-```
 
 ```python
-import kittn
+import Logentix
 
-api = kittn.authorize('meowmeowmeow')
-api.kittens.get()
+api = Logentix.authorize('YOUR_TOKEN')
+api.vehicles.get()
 ```
 
 ```bash
-curl "http://example.com/api/kittens"
-  -H "Authorization: meowmeowmeow"
+curl "http://logentix.com/api/vehicles"
+  -H "Authorization: YOUR_TOKEN"
 ```
 
 ```javascript
-const kittn = require('kittn');
+const Logentix = require('Logentix');
 
-let api = kittn.authorize('meowmeowmeow');
-let kittens = api.kittens.get();
+let api = Logentix.authorize('YOUR_TOKEN');
+let vehicles = api.vehicles.get();
 ```
 
 > The above command returns JSON structured like this:
@@ -82,88 +64,149 @@ let kittens = api.kittens.get();
 [
   {
     "id": 1,
-    "name": "Fluffums",
-    "breed": "calico",
-    "fluffiness": 6,
-    "cuteness": 7
-  },
-  {
-    "id": 2,
-    "name": "Max",
-    "breed": "unknown",
-    "fluffiness": 5,
-    "cuteness": 10
-  }
+    "make": "Trucker",
+    "model": "Vista",
+    "year": 2014,
+    "mileage": 16837,
+	...
+  },...
 ]
 ```
 
-This endpoint retrieves all kittens.
+This endpoint retrieves all vehicles.
 
 ### HTTP Request
 
-`GET http://example.com/api/kittens`
+`GET http://logentix.com/api/v1/vehicles`
 
-### Query Parameters
 
-Parameter | Default | Description
---------- | ------- | -----------
-include_cats | false | If set to true, the result will also include cats.
-available | true | If set to false, the result will include kittens that have already been adopted.
+## Get a Specific Vehicle
 
-<aside class="success">
-Remember — a happy kitten is an authenticated kitten!
-</aside>
-
-## Get a Specific Kitten
-
-```ruby
-require 'kittn'
-
-api = Kittn::APIClient.authorize!('meowmeowmeow')
-api.kittens.get(2)
-```
 
 ```python
-import kittn
+import Logentix
 
-api = kittn.authorize('meowmeowmeow')
-api.kittens.get(2)
+api = Logentix.authorize('YOUR_TOKEN')
+api.vehicles.get(2)
 ```
 
 ```bash
-curl "http://example.com/api/kittens/2"
-  -H "Authorization: meowmeowmeow"
+curl "http://logentix.com/api/vehicles/2"
+  -H "Authorization: YOUR_TOKEN"
 ```
 
 ```javascript
-const kittn = require('kittn');
+const Logentix = require('Logentix');
 
-let api = kittn.authorize('meowmeowmeow');
-let max = api.kittens.get(2);
+let api = Logentix.authorize('YOUR_TOKEN');
+let max = api.vehicles.get(2);
 ```
 
 > The above command returns JSON structured like this:
 
 ```json
 {
-  "id": 2,
-  "name": "Max",
-  "breed": "unknown",
-  "fluffiness": 5,
-  "cuteness": 10
+    "id": 1,
+    "make": "Trucker",
+    "model": "Vista",
+    "year": 2014,
+    "mileage": 16837,
+	...
 }
 ```
 
-This endpoint retrieves a specific kitten.
+This endpoint retrieves a specific vehicle.
 
 <aside class="warning">Inside HTML code blocks like this one, you can't use Markdown, so use <code>&lt;code&gt;</code> blocks to denote code.</aside>
 
 ### HTTP Request
 
-`GET http://example.com/kittens/<ID>`
+`GET http://logentix.com/vehicles/<ID>`
 
 ### URL Parameters
 
 Parameter | Description
 --------- | -----------
 ID | The ID of the kitten to retrieve
+
+# Logentix Mobile App
+
+## Get Token
+```python
+import Logentix
+
+api = Logentix.authorize('YOUR_TOKEN')
+api.vehicles.get()
+```
+
+```bash
+curl -X POST -d "username=UserName&password=Password" http://logentix.com/api/vehicles
+```
+
+```javascript
+const Logentix = require('Logentix');
+
+let api = Logentix.authorize('YOUR_TOKEN');
+let vehicles = api.vehicles.get();
+```
+
+> The above command returns a string of the Token
+
+
+### HTTP Request
+
+`POST http://logentix.com/api/v1/vehicles`
+
+### Post Parameters
+
+Parameter | Description
+--------- | -----------
+username  | The username of the account
+password  | The password of the account
+
+<aside class="success">
+Remember — a happy vehicle is an authenticated vehicle!
+</aside>
+
+## Update Position
+
+This allows you to update the position of your truck on the road. Remember that your user account must have a driver, and that driver must be linked to a vehicle.
+
+```python
+import Logentix
+
+api = Logentix.authorize('YOUR_TOKEN')
+api.vehicles.get()
+```
+
+```bash
+curl -H 'Authorization: Token YOUR_TOKEN' -X POST -d "latitude=1&longitude=1" http://logentix.com/WebApp/api/mobile/positionUpdate/
+```
+
+```javascript
+const Logentix = require('Logentix');
+
+let api = Logentix.authorize('YOUR_TOKEN');
+let vehicles = api.vehicles.get();
+```
+
+> The above command returns a JSON of the code of the response and a supplementary status field for more details:
+```
+{
+	"status": "OK",
+	"code": "200"
+}
+```
+
+
+### HTTP Request
+
+`POST http://logentix.com/api/v1/vehicles`
+
+### Post Parameters
+
+Parameter | Description
+--------- | -----------
+YOUR\_TOKEN | The Token of your account
+latitude  | The Latitude of the Truck
+longitude  | The Longitude of the Truck
