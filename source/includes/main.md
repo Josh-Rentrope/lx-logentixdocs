@@ -191,10 +191,11 @@ let vehicles = api.vehicles.get();
 ```
 
 > The above command returns a JSON of the code of the response and a supplementary status field for more details:
+
 ```
 {
-	"status": "OK",
-	"code": "200"
+  "status": "OK",
+  "code": "200"
 }
 ```
 
@@ -210,3 +211,47 @@ Parameter | Description
 YOUR\_TOKEN | The Token of your account
 latitude  | The Latitude of the Truck
 longitude  | The Longitude of the Truck
+
+## Update Driver Status
+
+This allows you to update the status of your truck driver.
+
+```python
+import Logentix
+
+api = Logentix.authorize('YOUR_TOKEN')
+api.vehicles.get()
+```
+
+```bash
+curl -H 'Authorization: Token YOUR_TOKEN' -X POST -d "value1=true&type=checkedIn" http://logentix.com/WebApp/api/mobile/driverUpdate/
+```
+
+```javascript
+const Logentix = require('Logentix');
+
+let api = Logentix.authorize('YOUR_TOKEN');
+let vehicles = api.vehicles.get();
+```
+
+> The above command returns a JSON of the code of the response and a supplementary status field for more details:
+
+```
+{
+  "status": "Driver Status Updated",
+  "code": "200"
+}
+```
+
+
+### HTTP Request
+
+`POST http://logentix.com/WebApp/api/mobile/driverUpdate/`
+
+### Post Parameters
+
+Parameter | Description
+--------- | -----------
+YOUR\_TOKEN | The Token of your account
+type  | "checkedIn" to properly use this endpoint, other modes will be available too
+value1  | "true" for activating the driver, any other value for deactivation
